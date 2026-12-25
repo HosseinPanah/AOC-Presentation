@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE ART OF CONFLICT — هنر مدیریت تعارض در سازمان</title>
+    
+    <!-- Fonts: Inter for English, Vazirmatn for Persian -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Vazirmatn:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- PptxGenJS for Real Editable PPTX Export -->
+    <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+    
+    <script src="config.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="h-screen w-screen flex flex-col justify-between">
+
+    <!-- Top Toolbar -->
+    <header class="hide-in-fs h-14 px-4 md:px-6 bg-charcoalLight/90 border-b border-ivory/10 flex items-center justify-between z-30 backdrop-blur-md">
+        <div class="flex items-center gap-3">
+            <div class="w-2.5 h-6 bg-burgundy rounded-sm"></div>
+            <div class="flex flex-col">
+                <span class="ltr text-xs font-black tracking-[0.2em] text-ivory">THE ART OF CONFLICT</span>
+                <span class="text-[10px] text-gold">هنر مدیریت تعارض در سازمان | دانشگاه آزاد تهران جنوب</span>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 md:gap-3">
+            <!-- Jump to Slide Button -->
+            <button onclick="toggleDrawer()" class="px-3 py-1.5 text-xs bg-charcoal hover:bg-ivory/10 border border-ivory/15 rounded-lg transition flex items-center gap-2">
+                <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                <span class="hidden sm:inline">فهرست اسلایدها</span>
+            </button>
+
+            <!-- Presenter Notes Toggle -->
+            <button onclick="toggleNotes()" id="btn-notes" class="px-3 py-1.5 text-xs bg-charcoal hover:bg-ivory/10 border border-ivory/15 rounded-lg transition flex items-center gap-2">
+                <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                <span class="hidden sm:inline">یادداشت سخنران</span>
+            </button>
+
+            <!-- Fullscreen Button -->
+            <button onclick="toggleFullscreen()" class="p-1.5 bg-charcoal hover:bg-ivory/10 border border-ivory/15 rounded-lg transition" title="تمام‌صفحه">
+                <svg class="w-4 h-4 text-ivory" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+            </button>
+
+            <!-- Export Real PPTX Button -->
+            <button onclick="exportToPPTX()" id="btn-export" class="px-4 py-1.5 text-xs font-bold bg-burgundy hover:bg-deepBurgundy text-ivory border border-gold/40 rounded-lg shadow-lg transition flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                <span>دانلود فایل PPTX</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Presentation Stage -->
+    <main class="flex-1 flex items-center justify-center p-2 md:p-6 relative overflow-hidden">
+        <!-- Ambient Background Glow -->
+        <div class="absolute w-96 h-96 bg-burgundy/20 rounded-full blur-[120px] -top-20 -right-20 pointer-events-none"></div>
+        <div class="absolute w-96 h-96 bg-gold/10 rounded-full blur-[120px] -bottom-20 -left-20 pointer-events-none"></div>
+
+        <!-- 16:9 Slide Canvas -->
+        <div id="slide-stage" class="rounded-xl swiss-grid flex flex-col justify-between">
+            <!-- Slide content dynamically rendered here -->
+        </div>
+
+        <!-- Speaker Notes Panel (Overlay bottom inside main) -->
+        <aside id="notes-panel" class="hidden hide-in-fs fixed bottom-16 right-4 left-4 md:left-auto md:w-[540px] max-h-64 bg-charcoalLight/95 backdrop-blur-xl border border-gold/30 rounded-xl shadow-2xl z-40 flex flex-col overflow-hidden">
+            <div class="px-4 py-2 bg-charcoal/80 border-b border-ivory/10 flex items-center justify-between">
+                <span class="text-xs font-bold text-gold flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-burgundy"></span>
+                    یادداشت سخنران (Speaker Notes) — اسلاید <span id="notes-slide-num">1</span>
+                </span>
+                <button onclick="toggleNotes()" class="text-mutedGray hover:text-ivory text-sm">&times;</button>
+            </div>
+            <div id="notes-content" class="p-4 text-sm leading-relaxed text-ivory/90 overflow-y-auto whitespace-pre-line"></div>
+        </aside>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <footer class="hide-in-fs h-14 px-4 md:px-6 bg-charcoalLight/90 border-t border-ivory/10 flex items-center justify-between z-30">
+        <!-- Progress Info -->
+        <div class="flex items-center gap-3 w-1/3">
+            <span class="ltr text-xs font-mono text-gold font-bold" id="slide-counter">01 / 29</span>
+            <div class="hidden sm:block flex-1 h-1 bg-charcoal rounded-full overflow-hidden max-w-[160px]">
+                <div id="progress-bar" class="h-full bg-burgundy transition-all duration-300" style="width: 3.4%;"></div>
+            </div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="flex items-center justify-center gap-2 w-1/3">
+            <button onclick="prevSlide()" class="px-3 py-1.5 bg-charcoal hover:bg-burgundy/40 border border-ivory/15 rounded-lg text-xs transition flex items-center gap-1">
+                <span>قبلی</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+            <button onclick="nextSlide()" class="px-4 py-1.5 bg-burgundy hover:bg-deepBurgundy border border-gold/30 rounded-lg text-xs font-bold transition flex items-center gap-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                <span>بعدی</span>
+            </button>
+        </div>
+
+        <!-- Act Indicator -->
+        <div class="w-1/3 text-left">
+            <span id="act-indicator" class="ltr text-[10px] tracking-[0.15em] uppercase text-mutedGray font-semibold">ACT I — THE NATURE OF CONFLICT</span>
+        </div>
+    </footer>
+
+    <!-- Slide Overview Drawer -->
+    <div id="slide-drawer" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex justify-end">
+        <div class="w-full max-w-md bg-charcoalLight h-full border-r border-ivory/10 flex flex-col">
+            <div class="p-4 border-b border-ivory/10 flex items-center justify-between">
+                <h2 class="font-bold text-gold">فهرست ۲۹ اسلاید ارائه</h2>
+                <button onclick="toggleDrawer()" class="text-ivory/60 hover:text-ivory text-2xl leading-none">&times;</button>
+            </div>
+            <div id="drawer-list" class="flex-1 overflow-y-auto p-3 space-y-1.5">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert()) -->
+    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-xl bg-charcoalLight border border-gold/50 shadow-2xl text-xs font-semibold text-ivory flex items-center gap-3">
+        <span id="toast-dot" class="w-2.5 h-2.5 rounded-full bg-gold animate-pulse"></span>
+        <span id="toast-msg">در حال پردازش...</span>
+    </div>
+
+    <script src="script-2.js"></script>
+</body>
+</html>
